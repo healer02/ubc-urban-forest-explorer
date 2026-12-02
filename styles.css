@@ -117,12 +117,19 @@ textarea:focus-visible, summary:focus-visible, label:has(input:focus-visible) {
 .credit { font-size: .81rem; line-height: 1.42; color: var(--muted); overflow-wrap: anywhere; }
 .credit a { text-underline-offset: 2px; }
 .discussion { background: #e9eee0; }
-.discussion-mark, .round-icon {
+.round-icon {
   display: grid; place-items: center; border-radius: 50%; width: 45px; height: 45px;
   background: #d9e5cf; color: var(--forest);
 }
-.discussion-mark { margin: 15px 0 13px; }
-.discussion h2 { font-size: clamp(1.65rem, 5vw, 2.32rem); line-height: 1.13; }
+.discussion-label { margin-top: 0; justify-content: space-between; }
+.discussion h2 { margin-top: 12px; font-size: clamp(1.5rem, 5vw, 1.95rem); line-height: 1.18; }
+.discussion-points { margin: 12px 0 6px; padding-left: 1.15rem; }
+.discussion-points li { padding-left: .18rem; }
+.discussion-points li + li { margin-top: 10px; }
+.discussion-points li::marker { color: var(--deep); }
+.discussion-points p, .details .discussion-points p { margin: 0; }
+.discussion-points a { display: inline-block; margin-top: 2px; text-underline-offset: 2px; }
+.profile-discussion .button { margin-top: 10px; }
 .discussion .text-link { margin-top: 7px; }
 .navigation {
   position: fixed; z-index: 1100; bottom: 0; left: 0; right: 0; background: var(--sheet);
@@ -149,26 +156,32 @@ textarea:focus-visible, summary:focus-visible, label:has(input:focus-visible) {
 .photo-placeholder { height: 100%; display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; padding: 12px; color: var(--deep); }
 .photo-placeholder .icon { width: 42px; height: 42px; }
 .image-error { display: grid; height: 100%; place-content: center; }
-.recall-prompt { background: #e2ebdb; padding: clamp(20px, 7vw, 38px); }
-.recall-prompt h2 { font-size: clamp(1.95rem, 7vw, 2.8rem); margin: 8px 0 4px; }
-.quiz-body > p + .button { margin-top: 12px; }
+.recall-prompt { background: #e2ebdb; padding: clamp(17px, 5vw, 26px); }
+.recall-prompt h2 { font-size: clamp(1.7rem, 6vw, 2.5rem); margin-bottom: 4px; }
+.written-clue { font-size: clamp(1.12rem, 4.5vw, 1.45rem); line-height: 1.35; font-weight: 650; }
 .field-label { display: block; margin-bottom: 6px; font-weight: 670; }
-#quiz-form { margin-top: 15px; }
-.input-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
-input[type=search], select, textarea {
+select, textarea {
   width: 100%; min-height: 49px; background: white; color: var(--ink); border: 1px solid #aebfb2;
   border-radius: 11px; padding: 10px 12px; font-size: 1rem;
 }
 select { appearance: none; padding-right: 36px; background-image: linear-gradient(45deg, transparent 50%, var(--forest) 50%), linear-gradient(135deg, var(--forest) 50%, transparent 50%); background-position: calc(100% - 19px) 50%, calc(100% - 13px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
 textarea { resize: vertical; }
 .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.choice { min-height: 52px; font-size: .96rem; padding: 7px 6px; }
-.feedback { margin-bottom: 9px; color: var(--forest); font-weight: 700; }
-.answer-title { margin-top: 0; }
+.choice { min-height: 52px; font-size: .96rem; padding: 7px 8px; }
+.choice .icon { width: 16px; height: 16px; }
+.choice:disabled { opacity: 1; cursor: default; background: var(--sheet); border-color: var(--line); }
+.choice.choice-correct { background: #dcebdd; color: #1e4d35; border-color: #5f966d; }
+.choice.choice-missed { background: #f7e7df; color: #743629; border-color: #c4897b; }
+.feature-choices { grid-template-columns: minmax(0, 1fr); }
+.feature-choices .choice { justify-content: space-between; text-align: left; line-height: 1.35; padding: 8px 12px; }
+.quiz-answer { margin-top: 12px; }
+.quiz-answer .credit { margin-top: 8px; }
+.feedback { color: var(--forest); font-weight: 750; }
+.quiz-answer .badge { margin-top: 4px; }
 .features { padding-left: 1.45rem; margin: 10px 0 12px; }
 .features li { padding-left: .24rem; margin-bottom: 7px; }
 .features li::marker { color: var(--deep); font-weight: 750; }
-.rate-title { margin: 14px 0 8px; }
+.rate-title { margin: 9px 0 6px; font-size: 1rem; }
 .ratings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .rating { min-height: 50px; padding: 7px 3px; font-size: .94rem; }
 .again { background: #eee5de; color: #572f26; border-color: #d5b9ac; }

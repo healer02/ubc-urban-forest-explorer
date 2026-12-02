@@ -105,18 +105,6 @@ export function schedule(previous, rating, now = Date.now()) {
     lastAt: now, lastRating: rating, firstDay: before.firstDay};
 }
 
-export function normalizedAnswer(text) {
-  return String(text).normalize('NFKD').toLocaleLowerCase('en-CA')
-    .replace(/\p{M}/gu, '').replace(/(?:\s+[×x]\s+|\s*×\s*)/g, ' ')
-    .replace(/[^\p{L}\p{N}]+/gu, '');
-}
-
-export function answerMatches(species, answer) {
-  const value = normalizedAnswer(answer);
-  return [species.common, species.botanical, ...(species.aliases ?? [])]
-    .some(name => normalizedAnswer(name) === value);
-}
-
 export function quizChoices(deck, correct) {
   const shuffled = array => {
     const result = [...array];

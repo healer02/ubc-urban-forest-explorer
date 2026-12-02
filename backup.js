@@ -53,7 +53,7 @@ function readState(input, ids) {
     out.cards[key] = card;
   }
   for (const [id, entry] of Object.entries(input.verified)) {
-    if (!ids.has(id)) continue;
+    if (!ids.has(id) && !(id.startsWith('discussion:') && ids.has(id.slice('discussion:'.length)))) continue;
     if (!isObject(entry) || typeof entry.verified !== 'boolean'
       || !/^[a-f0-9]{12}$/.test(entry.revision) || !validNumber(entry.updatedAt, 0)) {
       throw new Error('The backup contains an invalid verification.');

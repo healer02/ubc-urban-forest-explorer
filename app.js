@@ -1,6 +1,6 @@
 import {
   DAILY_SECONDS, RATINGS, dayKey, dailySpecies, cardKey,
-  mastery, dueCount, streak, reviewCandidates, schedule, answerMatches, quizChoices,
+  mastery, dueCount, streak, reviewCandidates, schedule, quizChoices,
 } from './learning.js';
 import {newState, openStorage, snapshot, updateState, saveObservation, mergeBackup} from './storage.js';
 
@@ -15,8 +15,8 @@ const icons = {
   chevron: '<path d="m9 6 6 6-6 6"/>',
   leaf: '<path d="M20 4C10 4 5 8 5 14a5 5 0 0 0 5 5c6 0 10-5 10-15ZM4 20l9-9"/>',
   clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
-  book: '<path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/>',
   check: '<path d="m5 12 4 4L19 6"/>',
+  cross: '<path d="m6 6 12 12M18 6 6 18"/>',
 };
 const icon = name => `<svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
 const escape = (value = '') => String(value).replace(/[&<>"']/g, char => ({
@@ -71,13 +71,22 @@ function photoMarkup(photo, fallback = 'Photo unavailable', alt = photo?.alt || 
   return `<img src="${escape(photo.url)}" alt="${escape(alt)}" decoding="async">`;
 }
 
-function verified(species) {
-  const entry = state.verified[species.id];
-  return entry?.revision === species.revision && entry.verified === true;
+function verified(species, discussion = false) {
+  const key = discussion ? `discussion:${species.id}` : species.id;
+  const revision = discussion ? species.discussionRevision : species.revision;
+  const entry = state.verified[key];
+  return entry?.verified === true && entry.revision === revision;
 }
 
-function badge(species) {
-  return verified(species) ? '<span class="badge verified">Verified</span>' : '<span class="badge unchecked">Needs check</span>';
+function badge(species, discussion = false) {
+  return verified(species, discussion) ? '<span class="badge verified">Verified</span>' : '<span class="badge unchecked">Needs check</span>';
+}
+
+function discussionPoints(species) {
+  if (!species.discussionPoints?.length) return '';
+  return `<ul class="discussion-points">${species.discussionPoints.map(({text, source}) => `<li>
+    <p>${escape(text)}</p><a class="credit" href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(source.label)}</a>
+  </li>`).join('')}</ul>`;
 }
 
 function features(species) {
@@ -129,20 +138,18 @@ function today() {
         </div>
       </article>
       <article class="card discussion">
-        <p class="section-label">Today’s controversy</p>
-        <div class="discussion-mark">${icon('book')}</div>
+        <div class="tag-row discussion-label"><p class="section-label">Today’s controversy</p>${badge(species, true)}</div>
         ${species.controversy ? `<h2>${escape(species.controversy)}</h2>` : '<h2>No topic recorded for this species</h2>'}
-        <div class="tag-row"><span>${escape(species.common)}</span>${badge(species)}</div>
-        <a class="text-link" href="#species/${species.id}">Read field notes and sources ${icon('chevron')}</a>
+        ${discussionPoints(species)}
+        <a class="text-link" href="#species/${species.id}">Read species profile ${icon('chevron')}</a>
       </article>
     </div>`;
 }
 
 function chooseCard(avoid = '') {
   review.card = reviewCandidates(deck, state, Date.now(), avoid)[0] ?? null;
-  review.revealed = false;
-  review.answer = '';
-  review.feedback = '';
+  review.selection = null;
+  review.photoUnavailable = false;
   if (review.card) review.choices = quizChoices(deck, review.card.species);
   else endReview('queue');
 }
@@ -193,6 +200,22 @@ function clockText() {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
+function quizCue(species) {
+  return species.quizCue ?? species.features[0];
+}
+
+function quizChoicesMarkup(species, matchFeature) {
+  const answered = review.selection !== null;
+  return `<div class="choices${matchFeature ? ' feature-choices' : ''}">${review.choices.map(option => {
+    const correct = answered && option.id === species.id;
+    const missed = answered && option.id === review.selection && !correct;
+    const label = matchFeature ? quizCue(option) : option.common;
+    return `<button class="button choice${correct ? ' choice-correct' : ''}${missed ? ' choice-missed' : ''}" data-action="choose" data-id="${option.id}" ${answered ? 'disabled' : ''}>
+      <span>${escape(label)}</span>${correct ? `${icon('check')}<span class="sr-only"> Correct answer</span>` : missed ? `${icon('cross')}<span class="sr-only"> Your answer</span>` : ''}
+    </button>`;
+  }).join('')}</div>`;
+}
+
 function renderReview() {
   if (!review || review.day !== dayKey()) beginReview();
   if (review.reason) {
@@ -211,35 +234,29 @@ function renderReview() {
     </section>`;
   }
   const {species, mode} = review.card;
-  const photo = mode === 'photo' ? speciesPhoto(species) : null;
-  const photoView = photo ? `<span class="cue">${escape(photo.view)}</span>` : '';
+  const answered = review.selection !== null;
+  const photo = mode === 'photo' && !review.photoUnavailable ? speciesPhoto(species) : null;
+  const recall = state.cards[cardKey(species.id, 'recall')];
+  const matchFeature = mode === 'recall' && (recall?.successes ?? 0) % 2 === 0;
+  const heading = photo ? 'Name this tree' : matchFeature ? 'Which clue fits?' : 'Which tree fits?';
   return `<section class="review-screen">
-    <div class="screen-heading quiz-heading"><div><p class="section-label">Daily review</p><h1>${mode === 'photo' ? 'Name this tree' : 'Recall the ID features'}</h1></div>
+    <div class="screen-heading quiz-heading"><div><p class="section-label">Daily review</p><h1>${heading}</h1></div>
       <span class="timer">${icon('clock')}<span id="clock">${clockText()}</span></span></div>
     <div class="card quiz-card">
-      ${mode === 'photo'
-        ? `<div class="media quiz-media">${photoMarkup(photo, 'Photo unavailable. Use the reveal to study the ID features.', 'Tree identification photo')}${photoView}</div>`
-        : `<div class="recall-prompt"><p class="section-label">Name to features</p><h2>${escape(species.common)}</h2><p class="botanical"><i>${escape(species.botanical)}</i></p></div>`}
+      ${photo
+        ? `<div class="media quiz-media">${photoMarkup(photo, '', photo.sourceUrl ? photo.alt : 'Your tree identification photo')}<span class="cue">${escape(photo.view)}</span></div>`
+        : matchFeature
+          ? `<div class="recall-prompt"><h2>${escape(species.common)}</h2><p class="botanical"><i>${escape(species.botanical)}</i></p></div>`
+          : `<div class="recall-prompt"><p class="written-clue">${escape(quizCue(species))}</p></div>`}
       <div class="quiz-body">
-        ${review.revealed ? `
-          <div id="quiz-answer" tabindex="-1">
-            ${review.feedback ? `<p class="feedback">${escape(review.feedback)}</p>` : ''}
-            <div class="tag-row answer-title"><h2>${escape(species.common)}</h2>${badge(species)}</div>
-            <p class="botanical"><i>${escape(species.botanical)}</i></p>
-            ${features(species)}${credits(photo)}
-          </div>
-          <h3 class="rate-title">How well did you recall it?</h3>
-          <div class="ratings">${RATINGS.map(([id, label, hint]) => `<button class="button rating ${id}" data-action="rate" data-rating="${id}" title="${escape(hint)}">${label}</button>`).join('')}</div>`
-          : mode === 'photo' && photo ? `
-            <p class="field-label choice-label">Pick a name</p>
-            <div class="choices">${review.choices.map(option => `<button class="button choice" data-action="choose" data-id="${option.id}">${escape(option.common)}</button>`).join('')}</div>
-            <form id="quiz-form">
-              <label class="field-label" for="quiz-input">Type the common or botanical name</label>
-              <div class="input-row"><input id="quiz-input" name="answer" type="search" autocomplete="off" spellcheck="false" placeholder="Enter tree name"><button class="button primary" type="submit">Check</button></div>
-            </form>
-            <button class="text-link quiet" type="button" data-action="reveal">Show answer</button>` : `
-            ${mode === 'recall' ? '<p>Think of three features you could point out on a walk.</p>' : ''}
-            <button class="button primary" type="button" data-action="reveal">${mode === 'recall' ? 'Reveal features' : 'Reveal answer'}</button>`}
+        ${quizChoicesMarkup(species, matchFeature)}
+        ${answered ? `<div class="quiz-answer" id="quiz-answer" tabindex="-1">
+          <p class="feedback">${review.selection === species.id ? 'Correct' : matchFeature ? 'The correct clue is highlighted.' : `The answer is ${escape(species.common)}.`}</p>
+          ${photo ? '' : badge(species)}
+          <h2 class="rate-title">How well did you recall it?</h2>
+          <div class="ratings">${RATINGS.map(([id, label, hint]) => `<button class="button rating ${id}" data-action="rate" data-rating="${id}" title="${escape(hint)}">${label}</button>`).join('')}</div>
+          ${credits(photo)}
+        </div>` : ''}
         <p id="review-error" class="form-message" role="alert" hidden></p>
       </div>
     </div>
@@ -247,20 +264,17 @@ function renderReview() {
   </section>`;
 }
 
-function reveal(answer = '') {
-  if (review.revealed || review.reason) return;
-  const {species, mode} = review.card;
-  review.answer = answer;
-  review.feedback = mode === 'photo' && answer
-    ? answerMatches(species, answer) ? 'Correct' : `You answered “${answer}”. Compare it with the features below.`
-    : '';
-  review.revealed = true;
+function chooseAnswer(id) {
+  if (!review?.card || review.selection !== null || review.reason || !review.choices.some(option => option.id === id)) return;
+  review.selection = id;
   render();
-  document.querySelector('#quiz-answer')?.focus({preventScroll: true});
+  const answer = document.querySelector('#quiz-answer');
+  answer?.focus({preventScroll: true});
+  answer?.scrollIntoView({block: 'nearest'});
 }
 
 async function rate(rating) {
-  if (reviewBusy || !review?.card || !review.revealed || review.reason || spent() >= DAILY_SECONDS) return;
+  if (reviewBusy || !review?.card || review.selection === null || review.reason || spent() >= DAILY_SECONDS) return;
   reviewBusy = true;
   document.querySelectorAll('.rating').forEach(button => { button.disabled = true; });
   const active = review;
@@ -491,8 +505,7 @@ function progress(view) {
 function profile(id) {
   const species = speciesById.get(id);
   const photo = speciesPhoto(species);
-  const fields = [['Look-alikes', species.lookalikes], ['Design use', species.design],
-    ['Ecology', species.ecology], ['Controversy', species.controversy], ['Tour talking point', species.tour]];
+  const fields = [['Look-alikes', species.lookalikes], ['Design use', species.design], ['Ecology', species.ecology]];
   return `<a class="text-link back-link" href="#progress/species">All species</a>
     <div class="screen-heading"><h1>${escape(species.common)}</h1><p class="botanical"><i>${escape(species.botanical)}</i></p>
     <div class="tag-row"><span>${species.native ? 'Native to coastal southwestern BC' : 'Introduced in coastal southwestern BC'} · ${escape(species.group)}</span>${badge(species)}</div></div>
@@ -510,6 +523,12 @@ function profile(id) {
       <article class="card padded details">
         <h2>Three ID features</h2>${features(species)}
         ${fields.map(([label, value]) => value ? `<section><h3>${label}</h3><p>${escape(value)}</p></section>` : '').join('')}
+        ${species.controversy ? `<section class="profile-discussion">
+          <div class="tag-row discussion-label"><h3>Controversy</h3>${badge(species, true)}</div>
+          <p>${escape(species.controversy)}</p>${discussionPoints(species)}
+          ${species.discussionRevision ? `<button class="button secondary" data-action="verify" data-id="${species.id}" data-discussion="true">${verified(species, true) ? 'Mark discussion as needs check' : 'Mark discussion as verified'}</button>` : ''}
+        </section>` : ''}
+        ${species.tour ? `<section><h3>Tour talking point</h3><p>${escape(species.tour)}</p></section>` : ''}
         ${species.sources.length ? `<details class="sources"><summary>Sources to check</summary><ul>
           ${species.sources.map(source => `<li><a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(source.label)}</a></li>`).join('')}
         </ul></details>` : ''}
@@ -682,16 +701,19 @@ async function transferBackup(file) {
 async function toggleVerification(button) {
   const species = speciesById.get(button.dataset.id);
   if (!species) return;
+  const discussion = button.dataset.discussion === 'true';
+  const key = discussion ? `discussion:${species.id}` : species.id;
+  const revision = discussion ? species.discussionRevision : species.revision;
   button.disabled = true;
-  const next = !verified(species);
+  const next = !verified(species, discussion);
   try {
     state = await updateState(db, data => {
-      data.verified[species.id] = {revision: species.revision, verified: next, updatedAt: Date.now()};
+      data.verified[key] = {revision, verified: next, updatedAt: Date.now()};
       return data;
     });
     if (route().id === species.id && route().page === 'species') {
       render();
-      document.querySelector('[data-action="verify"]')?.focus({preventScroll: true});
+      document.querySelector(discussion ? '[data-action="verify"][data-discussion]' : '[data-action="verify"]:not([data-discussion])')?.focus({preventScroll: true});
     }
     announce(next ? 'Marked verified.' : 'Marked needs check.');
   } catch {
@@ -709,8 +731,7 @@ main.addEventListener('click', event => {
   const button = event.target.closest('button[data-action]');
   if (!button) return;
   const {action} = button.dataset;
-  if (action === 'reveal') reveal();
-  if (action === 'choose') reveal(speciesById.get(button.dataset.id).common);
+  if (action === 'choose') chooseAnswer(button.dataset.id);
   if (action === 'rate') void rate(button.dataset.rating);
   if (action === 'verify') void toggleVerification(button);
   if (action === 'gps') locate();
@@ -719,12 +740,6 @@ main.addEventListener('click', event => {
 });
 
 main.addEventListener('submit', event => {
-  if (event.target.id === 'quiz-form') {
-    event.preventDefault();
-    const input = document.querySelector('#quiz-input');
-    if (input.value.trim()) reveal(input.value.trim().slice(0, 120));
-    else input.focus();
-  }
   if (event.target.id === 'observe-form') {
     event.preventDefault();
     void submitObservation();
@@ -747,6 +762,11 @@ main.addEventListener('input', event => {
 main.addEventListener('error', event => {
   if (event.target.tagName !== 'IMG') return;
   const image = event.target;
+  if (image.isConnected && image.closest('.quiz-media') && review?.card && review.selection === null) {
+    review.photoUnavailable = true;
+    render();
+    return;
+  }
   const text = document.createElement('span');
   text.className = 'image-error';
   text.textContent = 'Photo unavailable';

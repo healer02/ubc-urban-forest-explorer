@@ -1,5 +1,5 @@
 const prefix = 'ubc-trees-' + encodeURIComponent(self.registration.scope) + '-';
-const cacheName = prefix + '9e58bfcd88bd';
+const cacheName = prefix + 'defcadcc0721';
 const files = [
   "./app.js",
   "./assets/photos/abies-grandis.jpg",
@@ -51,7 +51,11 @@ const files = [
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(files)));
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    await cache.addAll(files.map(path => new Request(path, {cache: 'reload'})));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {

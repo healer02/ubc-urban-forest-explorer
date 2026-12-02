@@ -33,17 +33,35 @@
     "aliases": [],
     "photo": {
       "id": "thuja-plicata",
-      "credit": "© emma reader-lee",
-      "title": "Thuja plicata (iNaturalist photo 250896876)",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "sourceUrl": "https://www.inaturalist.org/photos/250896876",
-      "observationUrl": "https://www.inaturalist.org/observations/145994597",
+      "credit": "Patrick Le Mao (iNaturalist contributor)",
+      "title": "Thuja plicata (iNaturalist photo 769463555)",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://www.inaturalist.org/photos/769463555",
+      "observationUrl": "https://www.inaturalist.org/observations/417714275",
       "view": "Leaf",
-      "alt": "Flattened fans of green foliage have overlapping scale leaves.",
+      "alt": "Flat sprays of bright green scale leaves against a dark background.",
       "url": "./assets/photos/thuja-plicata.jpg"
     },
-    "locationCount": 1013
+    "locationCount": 1013,
+    "quizCue": "Pale butterfly-shaped markings appear under flat sprays of overlapping scale leaves.",
+    "discussionPoints": [
+      {
+        "text": "Prioritize viable established trees where water can reach the root zone. Watering during drought can limit further damage, while browned foliage is already lost.",
+        "source": {
+          "label": "Oregon Department of Forestry · Watering your trees",
+          "url": "https://www.oregon.gov/odf/Documents/forestbenefits/fact-sheet-watering-your-trees.pdf"
+        }
+      },
+      {
+        "text": "Choose a different species for exposed, heat-prone planting sites such as parking lots. Reserve new redcedars for cooler sites with more reliable moisture.",
+        "source": {
+          "label": "Oregon Department of Forestry · Western redcedar decline",
+          "url": "https://www.oregon.gov/odf/Documents/forestbenefits/fact-sheet-tree-declines-western-redcedar.pdf#page=2"
+        }
+      }
+    ],
+    "discussionRevision": "d186b0f3168d"
   },
   {
     "id": "pseudotsuga-menziesii",
@@ -79,17 +97,35 @@
     "aliases": [],
     "photo": {
       "id": "pseudotsuga-menziesii",
-      "credit": "© Justin",
-      "title": "Pseudotsuga menziesii (iNaturalist photo 117178182)",
+      "credit": "© Zach Earl",
+      "title": "Pseudotsuga menziesii (iNaturalist photo 665514825)",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "sourceUrl": "https://www.inaturalist.org/photos/117178182",
-      "observationUrl": "https://www.inaturalist.org/observations/71923963",
-      "view": "Leaf",
-      "alt": "Slender, flat needles project from both sides of a woody twig.",
+      "sourceUrl": "https://www.inaturalist.org/photos/665514825",
+      "observationUrl": "https://www.inaturalist.org/observations/364549224",
+      "view": "Cone",
+      "alt": "A hanging brown cone shows forked bracts between its scales.",
       "url": "./assets/photos/pseudotsuga-menziesii.jpg"
     },
-    "locationCount": 540
+    "locationCount": 540,
+    "quizCue": "Three-pointed bracts stick out from between the scales of hanging cones.",
+    "discussionPoints": [
+      {
+        "text": "Compare footprints before the design is fixed. UBC’s major development checklist calls for mapping existing canopies and critical root zones and showing protection for retained trees.",
+        "source": {
+          "label": "UBC · Major Development Permit checklist",
+          "url": "https://planning.ubc.ca/sites/default/files/2026-01/Major%20DP%20Submission%20Guidelines%20and%20Checklist_Jan2026_0.pdf#page=6"
+        }
+      },
+      {
+        "text": "Compare shade through time. Keeping a mature crown preserves cooling on opening day, while replacement trees need time and enough space to grow.",
+        "source": {
+          "label": "UBC Faculty of Forestry & Environmental Stewardship · Tree planting and heat exposure",
+          "url": "https://forestry.ubc.ca/news/new-tool-helps-cities-plant-trees/"
+        }
+      }
+    ],
+    "discussionRevision": "190806859c04"
   },
   {
     "id": "acer-circinatum",
@@ -135,7 +171,25 @@
       "alt": "Broad, rounded green leaves with radiating pointed lobes.",
       "url": "./assets/photos/acer-circinatum.jpg"
     },
-    "locationCount": 415
+    "locationCount": 415,
+    "quizCue": "Nearly round leaves usually have seven to nine toothed lobes, and stems often arch in shade.",
+    "discussionPoints": [
+      {
+        "text": "Set vine maple back from a shaded path so its long, low stems can arch freely. Heavy pruning removes much of that natural form.",
+        "source": {
+          "label": "Oregon State University · Vine maple",
+          "url": "https://landscapeplants.oregonstate.edu/plants/acer-circinatum"
+        }
+      },
+      {
+        "text": "At a pinch point, use a plant whose mature form fits the available space and preserves clear passage without repeated pruning.",
+        "source": {
+          "label": "UBC Technical Guidelines · Plants",
+          "url": "https://technicalguidelines.ubc.ca/guidelines/329300-2025_Plants_UBCV.pdf#page=4"
+        }
+      }
+    ],
+    "discussionRevision": "b47c2cdebdb0"
   },
   {
     "id": "acer-platanoides",
@@ -173,7 +227,25 @@
       "alt": "A pale broad maple leaf with sharply pointed lobes and shallow gaps.",
       "url": "./assets/photos/acer-platanoides.jpg"
     },
-    "locationCount": 369
+    "locationCount": 369,
+    "quizCue": "A freshly broken leaf stalk usually gives off milky sap.",
+    "discussionPoints": [
+      {
+        "text": "In a five-year northeastern U.S. experiment, Norway maple seedlings survived in deep shade and some grew much taller in gaps. Survey both settings.",
+        "source": {
+          "label": "Martin and Marks · Norway maple seedling field experiment",
+          "url": "https://doi.org/10.1111/j.1365-2745.2006.01159.x"
+        }
+      },
+      {
+        "text": "Removal can reduce incoming seed and open a canopy gap. Survey established seedlings first so the replacement plan accounts for both effects.",
+        "source": {
+          "label": "USDA Forest Service · Norway maple management evidence",
+          "url": "https://research.fs.usda.gov/feis/species-reviews/acepla"
+        }
+      }
+    ],
+    "discussionRevision": "f68d2d88c0ac"
   },
   {
     "id": "acer-palmatum",
@@ -213,17 +285,35 @@
     "aliases": [],
     "photo": {
       "id": "acer-palmatum",
-      "credit": "Offkey (iNaturalist contributor)",
-      "title": "Acer palmatum (iNaturalist photo 324775188)",
-      "license": "CC0 1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "sourceUrl": "https://www.inaturalist.org/photos/324775188",
-      "observationUrl": "https://www.inaturalist.org/observations/185909345",
+      "credit": "© João D'Andretta",
+      "title": "Acer palmatum (iNaturalist photo 732211207)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://www.inaturalist.org/photos/732211207",
+      "observationUrl": "https://www.inaturalist.org/observations/399110559",
       "view": "Leaf",
-      "alt": "Slender pointed lobes radiate from the bases of green leaves.",
+      "alt": "A red-edged leaf with long, narrow lobes, fine teeth and raindrops.",
       "url": "./assets/photos/acer-palmatum.jpg"
     },
-    "locationCount": 365
+    "locationCount": 365,
+    "quizCue": "Leaves typically have five to nine toothed lobes cut deeply toward the base.",
+    "discussionPoints": [
+      {
+        "text": "Nitobe staff routinely remove self-sown Japanese maples to maintain the garden design. In 2023, they shared some of those seedlings with families.",
+        "source": {
+          "label": "UBC Botanical Garden · Nitobe seedling-sharing event",
+          "url": "https://botanicalgarden.ubc.ca/news-events/sharing-a-piece-of-nitobe-memorial-garden-japanese-maple-sharing-event-for-families/"
+        }
+      },
+      {
+        "text": "UBC prioritizes native plants in ecological restoration. At a restoration edge, check where Japanese maple seedlings are establishing before deciding where to retain them.",
+        "source": {
+          "label": "UBC · Biodiversity Action Framework",
+          "url": "https://planning.ubc.ca/planning-development/public-realm-planning/biodiversity-action-framework"
+        }
+      }
+    ],
+    "discussionRevision": "ec965b39320e"
   },
   {
     "id": "acer-freemanii",
@@ -265,7 +355,25 @@
       "alt": "Green, pointed maple leaves with deep gaps between the main lobes.",
       "url": "./assets/photos/acer-freemanii.jpg"
     },
-    "locationCount": 278
+    "locationCount": 278,
+    "quizCue": "This hybrid of red and silver maple has deeply cut leaves in many cultivars.",
+    "discussionPoints": [
+      {
+        "text": "Oregon State documents ‘Armstrong’ under both red and Freeman maple names. Preserve the cultivar and original nursery label, and flag the species identification as uncertain.",
+        "source": {
+          "label": "Oregon State University · Freeman maple cultivar identities",
+          "url": "https://landscapeplants.oregonstate.edu/plants/acer-freemanii"
+        }
+      },
+      {
+        "text": "Measured leaf shapes overlap with both parents. A documented pedigree linked to the planted tree gives stronger evidence than a leaf photograph.",
+        "source": {
+          "label": "Jensen and colleagues · Maple leaf-shape analysis",
+          "url": "https://doi.org/10.2307/1554860"
+        }
+      }
+    ],
+    "discussionRevision": "752bc69237cc"
   },
   {
     "id": "prunus-serrulata",
@@ -303,17 +411,35 @@
     ],
     "photo": {
       "id": "prunus-serrulata",
-      "credit": "© Jon Sullivan",
-      "title": "Prunus serrulata (iNaturalist photo 1197777)",
+      "credit": "© Chris Ecroyd",
+      "title": "Prunus serrulata (iNaturalist photo 239632595)",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "sourceUrl": "https://www.inaturalist.org/photos/1197777",
-      "observationUrl": "https://www.inaturalist.org/observations/1012214",
-      "view": "Form",
-      "alt": "A tree in spring with a spreading crown full of pale blossoms.",
+      "sourceUrl": "https://www.inaturalist.org/photos/239632595",
+      "observationUrl": "https://www.inaturalist.org/observations/140032337",
+      "view": "Flower",
+      "alt": "A white blossom with pink markings and visible stamens beside a green leaf.",
       "url": "./assets/photos/prunus-serrulata.jpg"
     },
-    "locationCount": 276
+    "locationCount": 276,
+    "quizCue": "Horizontal dashes mark the bark, and clusters of showy flowers open in spring.",
+    "discussionPoints": [
+      {
+        "text": "In Vancouver, ‘Akebono’ usually flowers before ‘Kanzan’. Repeating each cultivar in separate groups could preserve a display at each stop while extending the overall season.",
+        "source": {
+          "label": "Vancouver Cherry Blossom Festival · Local bloom timing",
+          "url": "https://vcbf.ca/faq/"
+        }
+      },
+      {
+        "text": "Several cherry cultivars still share the genus Prunus. For pest resilience, check which hosts a pest attacks before deciding whether cultivar diversity alone is enough.",
+        "source": {
+          "label": "Laćan and McBride · Pest vulnerability and tree diversity",
+          "url": "https://doi.org/10.1016/j.ufug.2008.06.002"
+        }
+      }
+    ],
+    "discussionRevision": "b5e0fe68a470"
   },
   {
     "id": "pinus-nigra",
@@ -362,7 +488,25 @@
       "alt": "Long, stiff dark-green needles stand out from a pine twig.",
       "url": "./assets/photos/pinus-nigra.jpg"
     },
-    "locationCount": 242
+    "locationCount": 242,
+    "quizCue": "Stiff, dark needles grow in bundles of two and are often 8–12 cm long.",
+    "discussionPoints": [
+      {
+        "text": "Salt tolerance makes Austrian pine a candidate for roadside exposure. Its disease record makes a large single-species planting a higher-risk choice.",
+        "source": {
+          "label": "Oklahoma State Extension · Austrian pine tolerance and disease",
+          "url": "https://extension.okstate.edu/programs/plant-id/plant-profiles/austrian-pine"
+        }
+      },
+      {
+        "text": "Drought and compacted soil can weaken host defences and worsen Diplodia disease. Assess the root zone and nearby diseased pines before choosing the species.",
+        "source": {
+          "label": "University of Minnesota Extension · Diplodia shoot blight",
+          "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/diplodia-shoot-blight-and-canker"
+        }
+      }
+    ],
+    "discussionRevision": "1ac4e64a3a7a"
   },
   {
     "id": "quercus-rubra",
@@ -416,7 +560,25 @@
       "alt": "Gray trunk bark has long, pale ridges and narrow darker grooves.",
       "url": "./assets/photos/quercus-rubra.jpg"
     },
-    "locationCount": 221
+    "locationCount": 221,
+    "quizCue": "Broad, bristle-tipped leaf lobes and large acorns with shallow, saucer-shaped cups.",
+    "discussionPoints": [
+      {
+        "text": "Northern red oak grows moderately to quickly and develops a dense crown. Leaving room for that crown supports both long-term shade and acorn production.",
+        "source": {
+          "label": "USDA Forest Service · Northern red oak growth and reproduction",
+          "url": "https://research.fs.usda.gov/silvics/northern-red-oak"
+        }
+      },
+      {
+        "text": "At a Garry oak restoration site, match tree choice and understory planting to the reference ecosystem. A commemorative oak can serve a different purpose.",
+        "source": {
+          "label": "British Columbia · Ecological restoration guidelines",
+          "url": "https://www.env.gov.bc.ca/fia/documents/TERP_eco_rest_guidelines/defgoals/index.html"
+        }
+      }
+    ],
+    "discussionRevision": "143294104f68"
   },
   {
     "id": "cercidiphyllum-japonicum",
@@ -458,17 +620,35 @@
     ],
     "photo": {
       "id": "cercidiphyllum-japonicum",
-      "credit": "© WATANABE Hitoshi 渡辺仁",
-      "title": "Cercidiphyllum japonicum (iNaturalist photo 649953742)",
+      "credit": "© jonbouton",
+      "title": "Cercidiphyllum japonicum (iNaturalist photo 658164101)",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "sourceUrl": "https://www.inaturalist.org/photos/649953742",
-      "observationUrl": "https://www.inaturalist.org/observations/356403889",
+      "sourceUrl": "https://www.inaturalist.org/photos/658164101",
+      "observationUrl": "https://www.inaturalist.org/observations/360682312",
       "view": "Leaf",
-      "alt": "A drooping branch with round, blunt-toothed green leaves.",
+      "alt": "Small heart-shaped leaves with finely scalloped margins on a twig.",
       "url": "./assets/photos/cercidiphyllum-japonicum.jpg"
     },
-    "locationCount": 196
+    "locationCount": 196,
+    "quizCue": "Rounded, heart-shaped leaves can smell like burnt sugar as they age in autumn.",
+    "discussionPoints": [
+      {
+        "text": "Young potted katsuras shed leaves during drought in a greenhouse experiment and grew new leaves after rewatering. Early leaf loss can interrupt the autumn display.",
+        "source": {
+          "label": "Dosmann and colleagues · Katsura drought experiment",
+          "url": "https://doi.org/10.21273/HORTSCI.34.5.871"
+        }
+      },
+      {
+        "text": "Katsura grows best in moist, well-drained soil. Check whether the root zone stays moist in summer before committing a dry site to regular irrigation.",
+        "source": {
+          "label": "Oregon State University · Katsura site requirements",
+          "url": "https://landscapeplants.oregonstate.edu/plants/cercidiphyllum-japonicum"
+        }
+      }
+    ],
+    "discussionRevision": "dc7516072807"
   },
   {
     "id": "cornus-kousa",
@@ -512,11 +692,29 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "sourceUrl": "https://www.inaturalist.org/photos/4116663",
       "observationUrl": "https://www.inaturalist.org/observations/3532942",
-      "view": "Leaf",
+      "view": "Flower",
       "alt": "Tapered, curved-veined green leaves with white bracts on the same branch.",
       "url": "./assets/photos/cornus-kousa.jpg"
     },
-    "locationCount": 174
+    "locationCount": 174,
+    "quizCue": "Four pointed bracts usually appear after the leaves, followed by bumpy red fruit.",
+    "discussionPoints": [
+      {
+        "text": "Many kousa cultivars tolerate dogwood anthracnose better than Pacific dogwood. Identify the cause of decline before treating that difference as a reason to switch.",
+        "source": {
+          "label": "Mattera and colleagues · Dogwood hybrids and disease tolerance",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4547027/"
+        }
+      },
+      {
+        "text": "Rutgers bred ‘Venus’ from kousa and Pacific dogwood ancestry for disease resistance. Consider it for ornamental planting where restoring a native population is secondary.",
+        "source": {
+          "label": "Rutgers Research · ‘Venus’ hybrid dogwood",
+          "url": "https://research.rutgers.edu/agricultural-products/dogwoods/venus"
+        }
+      }
+    ],
+    "discussionRevision": "4240494686e3"
   },
   {
     "id": "liquidambar-styraciflua",
@@ -551,17 +749,35 @@
     ],
     "photo": {
       "id": "liquidambar-styraciflua",
-      "credit": "© Steve Taylor",
-      "title": "Liquidambar styraciflua (iNaturalist photo 74204086)",
+      "credit": "© Sandy Wolkenberg",
+      "title": "Liquidambar styraciflua (iNaturalist photo 56294035)",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "sourceUrl": "https://www.inaturalist.org/photos/74204086",
-      "observationUrl": "https://www.inaturalist.org/observations/46789279",
-      "view": "Leaf",
-      "alt": "Glossy green leaves with long lobes arranged like a star.",
+      "sourceUrl": "https://www.inaturalist.org/photos/56294035",
+      "observationUrl": "https://www.inaturalist.org/observations/35681717",
+      "view": "Fruit",
+      "alt": "A round dry fruit cluster with many sharp projecting points.",
       "url": "./assets/photos/liquidambar-styraciflua.jpg"
     },
-    "locationCount": 161
+    "locationCount": 161,
+    "quizCue": "Star-shaped leaves and hard, prickly fruit balls that often hang on through winter.",
+    "discussionPoints": [
+      {
+        "text": "The prickly fruit clusters can persist into winter. For an existing tree, track where they land before committing to recurring clearance or rerouting the path.",
+        "source": {
+          "label": "Oregon State University · Sweetgum fruit persistence and siting",
+          "url": "https://landscapeplants.oregonstate.edu/plants/liquidambar-styraciflua"
+        }
+      },
+      {
+        "text": "Songbirds such as American goldfinches eat sweetgum seeds in winter. A low-fruiting selection can reduce path litter and also offer fewer seeds.",
+        "source": {
+          "label": "NC State Extension · Sweetgum seeds and wildlife",
+          "url": "https://plants.ces.ncsu.edu/plants/liquidambar-styraciflua/"
+        }
+      }
+    ],
+    "discussionRevision": "aea786af2ece"
   },
   {
     "id": "platanus-hispanica",
@@ -610,7 +826,25 @@
       "alt": "The trunk surface has patches of gray, tan and pale peeling bark.",
       "url": "./assets/photos/platanus-hispanica.jpg"
     },
-    "locationCount": 130
+    "locationCount": 130,
+    "quizCue": "Flaking bark shows cream, green, and grey patches, and round seed heads often hang in pairs.",
+    "discussionPoints": [
+      {
+        "text": "The Morton Arboretum lists Exclamation and Ovation as anthracnose-resistant, with upright and rounded habits respectively. The choice affects the avenue’s form as well as disease tolerance.",
+        "source": {
+          "label": "The Morton Arboretum · London plane cultivars",
+          "url": "https://mortonarb.org/plant-and-protect/trees-and-plants/london-planetree/"
+        }
+      },
+      {
+        "text": "Compare the host ranges of pests and pathogens of concern. Mixing trees with similar crown forms but different susceptibilities can preserve a continuous canopy.",
+        "source": {
+          "label": "Laćan and McBride · Pest Vulnerability Matrix",
+          "url": "https://doi.org/10.1016/j.ufug.2008.06.002"
+        }
+      }
+    ],
+    "discussionRevision": "d6fbfa95fe9f"
   },
   {
     "id": "tsuga-heterophylla",
@@ -656,7 +890,25 @@
       "alt": "Short, uneven-length needles surround a twig with small brown cones.",
       "url": "./assets/photos/tsuga-heterophylla.jpg"
     },
-    "locationCount": 99
+    "locationCount": 99,
+    "quizCue": "Short needles of uneven lengths line the same twig, and the top shoot often droops.",
+    "discussionPoints": [
+      {
+        "text": "A moist log already carrying hemlock seedlings is a strong candidate to keep in place, provided it sits clear of travel.",
+        "source": {
+          "label": "Oregon State University · Western hemlock",
+          "url": "https://landscapeplants.oregonstate.edu/plants/tsuga-heterophylla"
+        }
+      },
+      {
+        "text": "Where a log obstructs a busy route, keep woody material nearby and off the trail. B.C. park guidance identifies this as a way to retain habitat.",
+        "source": {
+          "label": "Province of B.C. · Wildlife tree assessor workbook",
+          "url": "https://www2.gov.bc.ca/assets/gov/environment/plants-animals-and-ecosystems/wildlife-wildlife-habitat/wildlife-trees/parks_wildlife_hazard_tree_assessor_course_workbook-december2024.pdf#page=42"
+        }
+      }
+    ],
+    "discussionRevision": "c6dd5f3a41b1"
   },
   {
     "id": "tilia-cordata",
@@ -713,7 +965,25 @@
       "alt": "A small pale-green heart-shaped leaf has serrated edges.",
       "url": "./assets/photos/tilia-cordata.jpg"
     },
-    "locationCount": 79
+    "locationCount": 79,
+    "quizCue": "Rusty hair tufts sit at vein junctions on the underside of small, heart-shaped leaves.",
+    "discussionPoints": [
+      {
+        "text": "Linden aphids can leave plenty of sticky honeydew while causing little tree damage. Moving a bench outside the drip area can address the nuisance.",
+        "source": {
+          "label": "Oregon State Extension · Linden aphids and pollinators",
+          "url": "https://extension.oregonstate.edu/catalog/em-9289-enhancing-urban-suburban-landscapes-protect-pollinators"
+        }
+      },
+      {
+        "text": "Littleleaf linden’s early-summer flowers supply nectar to bees and other visitors. Retaining shade and bloom matters when comparing relocation with tree replacement.",
+        "source": {
+          "label": "NC State Extension · Littleleaf linden ecology",
+          "url": "https://plants.ces.ncsu.edu/plants/tilia-cordata/"
+        }
+      }
+    ],
+    "discussionRevision": "80498faf923f"
   },
   {
     "id": "acer-macrophyllum",
@@ -755,7 +1025,25 @@
       "alt": "A person holds an exceptionally large, five-lobed yellow leaf.",
       "url": "./assets/photos/acer-macrophyllum.jpg"
     },
-    "locationCount": 68
+    "locationCount": 68,
+    "quizCue": "Very large, five-lobed leaves and paired winged fruits with hairy seed bodies.",
+    "discussionPoints": [
+      {
+        "text": "Record moss and fern mats when comparing alignments. These mats can build soil on branches, and maples can grow fine roots into that soil.",
+        "source": {
+          "label": "U.S. National Park Service · Bigleaf maple",
+          "url": "https://www.nps.gov/articles/000/bigleaf-maple.htm"
+        }
+      },
+      {
+        "text": "Where feasible, route the path outside the arborist’s tree protection zone. That gives the existing canopy and its habitat a better chance of remaining intact.",
+        "source": {
+          "label": "UBC Technical Guidelines · Tree and shrub preservation",
+          "url": "https://www.technicalguidelines.ubc.ca/guidelines/320193.01-2025_Tree_Shrub_Preservation_UBCV.pdf"
+        }
+      }
+    ],
+    "discussionRevision": "a9b1fc67a990"
   },
   {
     "id": "cornus-nuttallii",
@@ -807,11 +1095,29 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "sourceUrl": "https://www.inaturalist.org/photos/4879338",
       "observationUrl": "https://www.inaturalist.org/observations/4106111",
-      "view": "Leaf",
+      "view": "Fruit",
       "alt": "Broad, curved-veined leaves near a red cluster of small fruits.",
       "url": "./assets/photos/cornus-nuttallii.jpg"
     },
-    "locationCount": 45
+    "locationCount": 45,
+    "quizCue": "Often six large white bracts surround the true flowers, and the fruits are separate drupes in a tight cluster.",
+    "discussionPoints": [
+      {
+        "text": "UBC described leaf blight at Ponderosa F as suspected. Check the diagnosis and site conditions before treating it as a disease-prone location.",
+        "source": {
+          "label": "UBC · Ponderosa F tree removal notice, February 2024",
+          "url": "https://planning.ubc.ca/tree-management-ubc"
+        }
+      },
+      {
+        "text": "If dogwood anthracnose is confirmed and disease pressure remains high, cultivar choice matters. Pacific dogwood is highly susceptible, while many Kousa cultivars show resistance.",
+        "source": {
+          "label": "Pacific Northwest Plant Disease Management Handbook · Dogwood anthracnose",
+          "url": "https://pnwhandbooks.org/node/2649/print"
+        }
+      }
+    ],
+    "discussionRevision": "93847da24e42"
   },
   {
     "id": "ginkgo-biloba",
@@ -855,7 +1161,25 @@
       "alt": "A hand holds a wide green fan-shaped leaf.",
       "url": "./assets/photos/ginkgo-biloba.jpg"
     },
-    "locationCount": 44
+    "locationCount": 44,
+    "quizCue": "Fan-shaped leaves have repeatedly forked veins and usually turn bright yellow in autumn.",
+    "discussionPoints": [
+      {
+        "text": "Pollen-producing cultivars are commonly planted where cleanup matters. The strong odour comes from the fleshy seed coat that falls from seed-producing trees.",
+        "source": {
+          "label": "Oregon State University · Ginkgo seeds and cultivars",
+          "url": "https://landscapeplants.oregonstate.edu/plants/ginkgo-biloba"
+        }
+      },
+      {
+        "text": "An arboretum lawn can make room for seed-bearing and pollen-producing trees, revealing ginkgo’s unusual reproduction while keeping dropped seed coats away from busy paths.",
+        "source": {
+          "label": "USDA Natural Resources Conservation Service · Ginkgo reproduction and use",
+          "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_ginkg.pdf"
+        }
+      }
+    ],
+    "discussionRevision": "1555d59e8b39"
   },
   {
     "id": "alnus-rubra",
@@ -897,7 +1221,25 @@
       "alt": "Oval leaves have toothed edges and strong, parallel side veins.",
       "url": "./assets/photos/alnus-rubra.jpg"
     },
-    "locationCount": 35
+    "locationCount": 35,
+    "quizCue": "Coarsely toothed leaf edges roll under, and small woody seed clusters can stay on bare twigs.",
+    "discussionPoints": [
+      {
+        "text": "Retain some alder where soil nitrogen is low. In mixed forest stands, red alder has improved growth of some neighbouring conifers on nitrogen-deficient sites.",
+        "source": {
+          "label": "USDA Forest Service · Red alder stand development and dynamics",
+          "url": "https://research.fs.usda.gov/treesearch/25470"
+        }
+      },
+      {
+        "text": "Use the planted trees’ light needs to decide where to thin. Alder grows quickly when young and can suppress less shade-tolerant conifers.",
+        "source": {
+          "label": "USDA Forest Service · Red alder stand development and dynamics",
+          "url": "https://research.fs.usda.gov/treesearch/25470"
+        }
+      }
+    ],
+    "discussionRevision": "cdccae58102f"
   },
   {
     "id": "abies-grandis",
@@ -943,7 +1285,25 @@
       "alt": "Flat, shiny needles spread out in two ranks along a twig.",
       "url": "./assets/photos/abies-grandis.jpg"
     },
-    "locationCount": 32
+    "locationCount": 32,
+    "quizCue": "Flat needles spread in two rows along lower branches, and upright cones break apart at maturity.",
+    "discussionPoints": [
+      {
+        "text": "Allow for a large tree from the start. On optimal coastal Washington sites, mature grand firs can reach 43–61 metres in height.",
+        "source": {
+          "label": "USDA Forest Service · Grand fir silvics",
+          "url": "https://research.fs.usda.gov/silvics/grand-fir"
+        }
+      },
+      {
+        "text": "Draw the expected crown and rooting space on the plan. If either conflicts with buildings, paths, lighting or utilities, consider a smaller species.",
+        "source": {
+          "label": "UBC Technical Guidelines · Plants",
+          "url": "https://technicalguidelines.ubc.ca/guidelines/329300-2025_Plants_UBCV.pdf#page=4"
+        }
+      }
+    ],
+    "discussionRevision": "977551bd993c"
   },
   {
     "id": "metasequoia-glyptostroboides",
@@ -993,7 +1353,25 @@
       "alt": "A flat spray has paired pale-green needles on either side of the twig.",
       "url": "./assets/photos/metasequoia-glyptostroboides.jpg"
     },
-    "locationCount": 26
+    "locationCount": 26,
+    "quizCue": "Soft needles sit in opposite pairs and fall after turning rusty in autumn.",
+    "discussionPoints": [
+      {
+        "text": "Fossils from the McAbee beds in B.C. include the extinct species Metasequoia occidentalis. That records the genus’s history in the region.",
+        "source": {
+          "label": "British Columbia · McAbee fossil site assessment",
+          "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/land-water-use/crown-land/fossil-management/mcabee_fossil_site_assessment_report.pdf#page=58"
+        }
+      },
+      {
+        "text": "The living dawn redwood is native to China. A campus label can describe its introduced status and the fossil history of its genus separately.",
+        "source": {
+          "label": "UBC Botanical Garden · Dawn redwood in the garden",
+          "url": "https://botanicalgarden.ubc.ca/news-events/may-in-the-garden-2023/"
+        }
+      }
+    ],
+    "discussionRevision": "01ab597e51dd"
   },
   {
     "id": "populus-trichocarpa",
@@ -1039,7 +1417,25 @@
       "alt": "A glossy green leaf has a pointed tip and strong pale midrib.",
       "url": "./assets/photos/populus-trichocarpa.jpg"
     },
-    "locationCount": 24
+    "locationCount": 24,
+    "quizCue": "Resinous buds are often fragrant in spring, and seeds release with silky white hairs.",
+    "discussionPoints": [
+      {
+        "text": "A wide stream buffer is a good fit. Cottonwood canopy shades the water and roots help stabilize the bank, both of which benefit fish habitat.",
+        "source": {
+          "label": "USDA Forest Service · Black cottonwood ecology",
+          "url": "https://research.fs.usda.gov/feis/species-reviews/popbalt"
+        }
+      },
+      {
+        "text": "Near busy seating or entrances, brittle wood raises branch-management demands. Female trees also shed abundant cottony seeds, which adds seasonal cleanup.",
+        "source": {
+          "label": "Oregon State University · Black cottonwood",
+          "url": "https://landscapeplants.oregonstate.edu/plants/populus-trichocarpa"
+        }
+      }
+    ],
+    "discussionRevision": "fe9b6e5c92a5"
   },
   {
     "id": "arbutus-menziesii",
@@ -1088,7 +1484,25 @@
       "alt": "Smooth cinnamon-brown branches and leathery evergreen leaves.",
       "url": "./assets/photos/arbutus-menziesii.jpg"
     },
-    "locationCount": 20
+    "locationCount": 20,
+    "quizCue": "Smooth red-orange bark peels in thin flakes, and leathery oval leaves stay green through winter.",
+    "discussionPoints": [
+      {
+        "text": "Use drainage to screen candidate sites. Arbutus can suit dry summers, but poorly drained sites and flooding are poor matches.",
+        "source": {
+          "label": "Oregon State University · Pacific madrone",
+          "url": "https://owic.oregonstate.edu/node/75"
+        }
+      },
+      {
+        "text": "Budget for establishment even on a suitable site. Washington State University propagation researchers report that madrone roots are sensitive to disturbance during transplanting.",
+        "source": {
+          "label": "Washington State University Puyallup Research and Extension Center · Pacific madrone propagation",
+          "url": "https://ppo.puyallup.wsu.edu/madrone/about/propagation/"
+        }
+      }
+    ],
+    "discussionRevision": "b467f520ae7a"
   },
   {
     "id": "quercus-garryana",
@@ -1136,7 +1550,25 @@
       "alt": "Leaves on a branch have broad, rounded lobes.",
       "url": "./assets/photos/quercus-garryana.jpg"
     },
-    "locationCount": 21
+    "locationCount": 21,
+    "quizCue": "Leaves have rounded lobes without bristle tips, and mature open-grown trees often have crooked limbs.",
+    "discussionPoints": [
+      {
+        "text": "Intervene when woody growth starts shading out the open meadow habitat. B.C.’s restoration case study documented ground-layer changes where Douglas-fir encroached.",
+        "source": {
+          "label": "Province of B.C. · Garry oak restoration case study",
+          "url": "https://www.env.gov.bc.ca/fia/documents/TERP_eco_rest_guidelines/appendix1/"
+        }
+      },
+      {
+        "text": "Invite local First Nations to guide priorities from the outset. At Fort Rodd Hill, First Nations partners direct which culturally important plants the nursery grows.",
+        "source": {
+          "label": "Parks Canada · Fort Rodd Hill Garry Oak Learning Meadow",
+          "url": "https://www.parcs.canada.ca/lhn-nhs/bc/fortroddhill/nature/garry/ecosysteme-ecosystem"
+        }
+      }
+    ],
+    "discussionRevision": "d0fb0ef304b3"
   },
   {
     "id": "sequoia-sempervirens",
@@ -1178,17 +1610,35 @@
     ],
     "photo": {
       "id": "sequoia-sempervirens",
-      "credit": "© Cody Hinchliff",
-      "title": "Sequoia sempervirens (iNaturalist photo 765203832)",
+      "credit": "© graham_coop",
+      "title": "Sequoia sempervirens (iNaturalist photo 769083296)",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "sourceUrl": "https://www.inaturalist.org/photos/765203832",
-      "observationUrl": "https://www.inaturalist.org/observations/415551557",
-      "view": "Form",
-      "alt": "Very tall, straight reddish trunks rise above a layered green understory.",
+      "sourceUrl": "https://www.inaturalist.org/photos/769083296",
+      "observationUrl": "https://www.inaturalist.org/observations/417508434",
+      "view": "Leaf",
+      "alt": "Narrow, flat green needles line both sides of hanging shoots.",
       "url": "./assets/photos/sequoia-sempervirens.jpg"
     },
-    "locationCount": 20
+    "locationCount": 20,
+    "quizCue": "An evergreen crown with reddish fibrous bark and small, egg-shaped cones about 2 cm long.",
+    "discussionPoints": [
+      {
+        "text": "Summer fog and reliable moisture characterize the native range. Compare projected summer heat and moisture at candidate sites, alongside winter cold.",
+        "source": {
+          "label": "National Park Service · Redwoods and changing climate",
+          "url": "https://www.nps.gov/redw/learn/nature/climate-change.htm"
+        }
+      },
+      {
+        "text": "A planted tree shows survival under its care regime. Check whether seedlings or sprouts establish beyond the planting and survive dry summers without irrigation.",
+        "source": {
+          "label": "Oregon State Extension · Redwood site choice and regeneration",
+          "url": "https://extension.oregonstate.edu/catalog/em-9475-growing-redwood-giant-sequoia-oregon"
+        }
+      }
+    ],
+    "discussionRevision": "48acba69a2e7"
   },
   {
     "id": "sequoiadendron-giganteum",
@@ -1228,17 +1678,35 @@
     "aliases": [],
     "photo": {
       "id": "sequoiadendron-giganteum",
-      "credit": "© Hank Raizen",
-      "title": "Sequoiadendron giganteum (iNaturalist photo 748103901)",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "sourceUrl": "https://www.inaturalist.org/photos/748103901",
-      "observationUrl": "https://www.inaturalist.org/observations/407125763",
+      "credit": "Elizabeth (iNaturalist contributor)",
+      "title": "Sequoiadendron giganteum (iNaturalist photo 748803215)",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://www.inaturalist.org/photos/748803215",
+      "observationUrl": "https://www.inaturalist.org/observations/407467515",
       "view": "Form",
-      "alt": "A massive orange-brown trunk flares broadly near the ground.",
+      "alt": "A single huge reddish trunk flares at the base and supports a high crown.",
       "url": "./assets/photos/sequoiadendron-giganteum.jpg"
     },
-    "locationCount": 19
+    "locationCount": 19,
+    "quizCue": "Sharp, overlapping awl-shaped leaves cover rounded branchlets, and the woody cones are about 5–9 cm long.",
+    "discussionPoints": [
+      {
+        "text": "The U.S. National Park Service has observed young sequoias establishing in sunny gaps after prescribed burns. Periodic fire also reduces accumulated fuel.",
+        "source": {
+          "label": "National Park Service · Giant sequoias and fire",
+          "url": "https://www.nps.gov/seki/learn/nature/giant-sequoias-and-fire.htm"
+        }
+      },
+      {
+        "text": "Prescribed burns still produce smoke. Park staff monitor particulates, making community smoke exposure one consideration alongside fuel reduction and sequoia recruitment.",
+        "source": {
+          "label": "National Park Service · Smoke monitoring in sequoia parks",
+          "url": "https://home.nps.gov/seki/learn/nature/smoke-information.htm"
+        }
+      }
+    ],
+    "discussionRevision": "613b609172ba"
   },
   {
     "id": "picea-sitchensis",
@@ -1274,16 +1742,34 @@
     "aliases": [],
     "photo": {
       "id": "picea-sitchensis",
-      "credit": "© giantcicada",
-      "title": "Picea sitchensis (iNaturalist photo 407650262)",
+      "credit": "© bluefeathers",
+      "title": "Picea sitchensis (iNaturalist photo 759303747)",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "sourceUrl": "https://www.inaturalist.org/photos/407650262",
-      "observationUrl": "https://www.inaturalist.org/observations/229644171",
+      "sourceUrl": "https://www.inaturalist.org/photos/759303747",
+      "observationUrl": "https://www.inaturalist.org/observations/412632347",
       "view": "Leaf",
-      "alt": "Stiff green needles spread around hanging twigs.",
+      "alt": "Sharp, narrow needles project around a fresh green shoot.",
       "url": "./assets/photos/picea-sitchensis.jpg"
     },
-    "locationCount": 15
+    "locationCount": 15,
+    "quizCue": "Sharp needles are silvery below, and woody pegs remain on the twig after the needles drop.",
+    "discussionPoints": [
+      {
+        "text": "Choose a more drought-tolerant tree if the root zone is likely to dry. B.C.’s compendium rates Sitka spruce low for water-deficit tolerance.",
+        "source": {
+          "label": "B.C. Tree Species Compendium · Sitka spruce",
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index/sitka-spruce"
+        }
+      },
+      {
+        "text": "Consider Sitka spruce where exposure to salt spray coincides with reliable soil moisture. Coastal populations grow well on moist, nutrient-rich maritime sites.",
+        "source": {
+          "label": "B.C. Tree Species Compendium · Sitka spruce",
+          "url": "https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/stocking-standards/tree-species-compendium-index/sitka-spruce"
+        }
+      }
+    ],
+    "discussionRevision": "b57d514eca38"
   }
 ]
