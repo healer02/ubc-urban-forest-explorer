@@ -1,5 +1,5 @@
 const prefix = 'ubc-trees-' + encodeURIComponent(self.registration.scope) + '-';
-const cacheName = prefix + 'defcadcc0721';
+const cacheName = prefix + '53192ad40bba';
 const files = [
   "./app.js",
   "./assets/photos/abies-grandis.jpg",

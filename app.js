@@ -1,5 +1,5 @@
 import {
-  DAILY_SECONDS, RATINGS, dayKey, dailySpecies, cardKey,
+  DAILY_SECONDS, dayKey, dailySpecies, cardKey,
   mastery, dueCount, streak, reviewCandidates, schedule, quizChoices,
 } from './learning.js';
 import {newState, openStorage, snapshot, updateState, saveObservation, mergeBackup} from './storage.js';
@@ -147,9 +147,13 @@ function today() {
 }
 
 function chooseCard(avoid = '') {
-  review.card = reviewCandidates(deck, state, Date.now(), avoid)[0] ?? null;
-  review.selection = null;
-  review.photoUnavailable = false;
+  const candidates = reviewCandidates(deck, state).filter(({species}) =>
+    species.photo && !review.unavailablePhotos.has(species.id));
+  review.card = candidates.find(({species}) => species.id !== avoid) ?? candidates[0] ?? null;
+  review.answer = null;
+  review.saved = false;
+  review.saveFailed = false;
+  review.useSeedPhoto = false;
   if (review.card) review.choices = quizChoices(deck, review.card.species);
   else endReview('queue');
 }
@@ -189,7 +193,7 @@ function endReview(reason) {
 
 function beginReview() {
   const day = dayKey();
-  review = {day, base: state.time[day] ?? 0, elapsed: 0, started: null, completed: 0, reason: '', card: null};
+  review = {day, base: state.time[day] ?? 0, elapsed: 0, started: null, completed: 0, reason: '', card: null, unavailablePhotos: new Set()};
   if (remaining() <= 0) endReview('time');
   else chooseCard();
   startClock();
@@ -204,14 +208,13 @@ function quizCue(species) {
   return species.quizCue ?? species.features[0];
 }
 
-function quizChoicesMarkup(species, matchFeature) {
-  const answered = review.selection !== null;
-  return `<div class="choices${matchFeature ? ' feature-choices' : ''}">${review.choices.map(option => {
+function quizChoicesMarkup(species) {
+  const answered = review.answer !== null;
+  return `<div class="choices">${review.choices.map(option => {
     const correct = answered && option.id === species.id;
-    const missed = answered && option.id === review.selection && !correct;
-    const label = matchFeature ? quizCue(option) : option.common;
+    const missed = answered && option.id === review.answer?.id && !correct;
     return `<button class="button choice${correct ? ' choice-correct' : ''}${missed ? ' choice-missed' : ''}" data-action="choose" data-id="${option.id}" ${answered ? 'disabled' : ''}>
-      <span>${escape(label)}</span>${correct ? `${icon('check')}<span class="sr-only"> Correct answer</span>` : missed ? `${icon('cross')}<span class="sr-only"> Your answer</span>` : ''}
+      <span>${escape(option.common)}</span>${correct ? `${icon('check')}<span class="sr-only"> Correct answer</span>` : missed ? `${icon('cross')}<span class="sr-only"> Your answer</span>` : ''}
     </button>`;
   }).join('')}</div>`;
 }
@@ -220,12 +223,13 @@ function renderReview() {
   if (!review || review.day !== dayKey()) beginReview();
   if (review.reason) {
     const title = review.reason === 'time' ? 'Five minutes done' : review.reason === 'day' ? 'A new study day' :
-      review.completed ? 'Review complete' : 'No cards ready';
-    let line = review.completed ? `${review.completed} ${review.completed === 1 ? 'card' : 'cards'} rated this session.` : '';
+      review.completed ? 'Review complete' : review.unavailablePhotos.size ? 'Photos unavailable' : 'No cards ready';
+    let line = review.completed ? `${review.completed} ${review.completed === 1 ? 'card' : 'cards'} reviewed this session.` : '';
     if (review.reason === 'queue') {
       const retry = Object.values(state.cards).some(card => card.lastRating === 'again' && card.dueAt > Date.now()
         && card.dueAt - Date.now() <= 45_000);
-      line += retry ? ' Cards rated Again will be ready shortly.' : ' Check back when your next cards are due.';
+      line += review.unavailablePhotos.size ? ' Some photos couldn’t load. Use Check for cards to retry.'
+        : retry ? ' Missed cards will be ready shortly.' : ' Check back when your next cards are due.';
     }
     return `<section class="card session-done">
       <div class="round-icon">${icon('check')}</div><h1>${title}</h1><p>${escape(line.trim())}</p>
@@ -234,30 +238,24 @@ function renderReview() {
     </section>`;
   }
   const {species, mode} = review.card;
-  const answered = review.selection !== null;
-  const photo = mode === 'photo' && !review.photoUnavailable ? speciesPhoto(species) : null;
-  const recall = state.cards[cardKey(species.id, 'recall')];
-  const matchFeature = mode === 'recall' && (recall?.successes ?? 0) % 2 === 0;
-  const heading = photo ? 'Name this tree' : matchFeature ? 'Which clue fits?' : 'Which tree fits?';
+  const answered = review.answer !== null;
+  const hasClue = mode === 'recall';
+  const photo = review.useSeedPhoto ? species.photo : speciesPhoto(species);
+  const advanceLabel = review.saved ? 'Next card' : review.saveFailed ? 'Retry save' : 'Saving…';
   return `<section class="review-screen">
-    <div class="screen-heading quiz-heading"><div><p class="section-label">Daily review</p><h1>${heading}</h1></div>
+    <div class="screen-heading quiz-heading"><div><p class="section-label">Daily review</p><h1>Name this tree</h1></div>
       <span class="timer">${icon('clock')}<span id="clock">${clockText()}</span></span></div>
     <div class="card quiz-card">
-      ${photo
-        ? `<div class="media quiz-media">${photoMarkup(photo, '', photo.sourceUrl ? photo.alt : 'Your tree identification photo')}<span class="cue">${escape(photo.view)}</span></div>`
-        : matchFeature
-          ? `<div class="recall-prompt"><h2>${escape(species.common)}</h2><p class="botanical"><i>${escape(species.botanical)}</i></p></div>`
-          : `<div class="recall-prompt"><p class="written-clue">${escape(quizCue(species))}</p></div>`}
+      <div class="media quiz-media" data-personal="${!photo.sourceUrl}">${photoMarkup(photo, '', photo.sourceUrl ? photo.alt : 'Your tree identification photo')}<span class="cue">${escape(photo.view)}</span></div>
+      ${hasClue ? `<div class="recall-prompt"><p class="written-clue">${escape(quizCue(species))}</p></div>` : ''}
       <div class="quiz-body">
-        ${quizChoicesMarkup(species, matchFeature)}
+        ${quizChoicesMarkup(species)}
         ${answered ? `<div class="quiz-answer" id="quiz-answer" tabindex="-1">
-          <p class="feedback">${review.selection === species.id ? 'Correct' : matchFeature ? 'The correct clue is highlighted.' : `The answer is ${escape(species.common)}.`}</p>
-          ${photo ? '' : badge(species)}
-          <h2 class="rate-title">How well did you recall it?</h2>
-          <div class="ratings">${RATINGS.map(([id, label, hint]) => `<button class="button rating ${id}" data-action="rate" data-rating="${id}" title="${escape(hint)}">${label}</button>`).join('')}</div>
+          <div class="tag-row quiz-feedback"><p class="feedback">${review.answer.id === species.id ? 'Correct' : `The answer is ${escape(species.common)}.`}</p>${hasClue ? badge(species) : ''}</div>
+          <button id="advance-review" class="button primary full" data-action="advance" ${review.saved || review.saveFailed ? '' : 'disabled'}>${advanceLabel}</button>
+          <p id="review-error" class="form-message" role="alert" ${review.saveFailed ? '' : 'hidden'}>The answer could not be saved. Try again.</p>
           ${credits(photo)}
         </div>` : ''}
-        <p id="review-error" class="form-message" role="alert" hidden></p>
       </div>
     </div>
     <a href="#today" class="button quiet end-link">End review</a>
@@ -265,46 +263,61 @@ function renderReview() {
 }
 
 function chooseAnswer(id) {
-  if (!review?.card || review.selection !== null || review.reason || !review.choices.some(option => option.id === id)) return;
-  review.selection = id;
+  if (!review?.card || review.answer || review.reason || spent() >= DAILY_SECONDS
+    || !review.choices.some(option => option.id === id)) return;
+  review.answer = {id, at: Date.now(), seconds: Math.floor(spent())};
   render();
   const answer = document.querySelector('#quiz-answer');
   answer?.focus({preventScroll: true});
   answer?.scrollIntoView({block: 'nearest'});
+  void saveAnswer();
 }
 
-async function rate(rating) {
-  if (reviewBusy || !review?.card || review.selection === null || review.reason || spent() >= DAILY_SECONDS) return;
+async function saveAnswer() {
+  if (reviewBusy || !review?.answer || review.saved || review.reason) return;
   reviewBusy = true;
-  document.querySelectorAll('.rating').forEach(button => { button.disabled = true; });
   const active = review;
-  const now = Date.now();
   const {species, mode} = active.card;
+  const {id, at, seconds} = active.answer;
   const key = cardKey(species.id, mode);
-  const seconds = Math.floor(spent());
+  const setAdvanceButton = (label, disabled, showError) => {
+    if (review !== active || route().page !== 'review') return;
+    const button = document.querySelector('#advance-review');
+    if (!button) return;
+    button.textContent = label;
+    button.disabled = disabled;
+    document.querySelector('#review-error').hidden = !showError;
+  };
+  active.saveFailed = false;
+  setAdvanceButton('Saving…', true, false);
   try {
     state = await updateState(db, current => {
-      current.cards[key] = schedule(current.cards[key], rating, now);
+      current.cards[key] = schedule(current.cards[key], id === species.id ? 'good' : 'again', at);
       current.days[active.day] = true;
       current.time[active.day] = Math.max(current.time[active.day] ?? 0, seconds);
       return current;
     });
     active.completed += 1;
-    if (review === active && route().page === 'review') {
-      chooseCard(species.id);
-      render();
-      focusMain();
-    }
+    active.saved = true;
+    setAdvanceButton('Next card', false, false);
   } catch {
-    const error = document.querySelector('#review-error');
-    if (error) {
-      error.hidden = false;
-      error.textContent = 'The rating could not be saved. Try again.';
-    }
-    document.querySelectorAll('.rating').forEach(button => { button.disabled = false; });
+    active.saveFailed = true;
+    setAdvanceButton('Retry save', false, true);
   } finally {
     reviewBusy = false;
   }
+}
+
+function advanceReview() {
+  if (reviewBusy || !review?.answer || review.reason) return;
+  if (!review.saved) {
+    void saveAnswer();
+    return;
+  }
+  if (spent() >= DAILY_SECONDS) endReview('time');
+  else chooseCard(review.card.species.id);
+  render();
+  focusMain();
 }
 
 function reviewTick() {
@@ -732,7 +745,7 @@ main.addEventListener('click', event => {
   if (!button) return;
   const {action} = button.dataset;
   if (action === 'choose') chooseAnswer(button.dataset.id);
-  if (action === 'rate') void rate(button.dataset.rating);
+  if (action === 'advance') advanceReview();
   if (action === 'verify') void toggleVerification(button);
   if (action === 'gps') locate();
   if (action === 'export') void transferBackup();
@@ -762,8 +775,15 @@ main.addEventListener('input', event => {
 main.addEventListener('error', event => {
   if (event.target.tagName !== 'IMG') return;
   const image = event.target;
-  if (image.isConnected && image.closest('.quiz-media') && review?.card && review.selection === null) {
-    review.photoUnavailable = true;
+  const quizMedia = image.closest('.quiz-media');
+  if (image.isConnected && quizMedia && review?.card && !review.answer) {
+    if (quizMedia.dataset.personal === 'true') {
+      review.useSeedPhoto = true;
+    } else {
+      review.unavailablePhotos.add(review.card.species.id);
+      chooseCard();
+      announce('A photo couldn’t load. Its card was skipped.');
+    }
     render();
     return;
   }
