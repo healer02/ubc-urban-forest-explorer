@@ -261,3 +261,10 @@ textarea { resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+.field-cue { display: grid; justify-items: start; gap: 5px; margin: 8px 0 14px; }
+.quiz-answer h2 { margin-top: 4px; }
+.tour-stop, .field-memory, .capture-action { padding: 14px 16px; }
+.tour-stop { background: var(--soft); border-block: 1px solid var(--line); }
+.tour-stop p { margin-top: 8px; }
+.field-memory { border-top: 1px solid var(--line); }

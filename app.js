@@ -39,7 +39,8 @@ function route() {
   const [page = 'today', pane, id] = location.hash.slice(1).split('/');
   if (page === 'species' && speciesById.has(pane)) return {page, id: pane};
   if (page === 'progress') return {page, pane: ['species', 'photos', 'map'].includes(pane) ? pane : 'species', id};
-  if (['today', 'review', 'observe'].includes(page)) return {page};
+  if (page === 'observe') return {page, id: speciesById.has(pane) ? pane : undefined};
+  if (['today', 'review'].includes(page)) return {page};
   return {page: 'today'};
 }
 
@@ -208,15 +209,10 @@ function quizCue(species) {
   return species.quizCue ?? species.features[0];
 }
 
-function quizChoicesMarkup(species) {
-  const answered = review.answer !== null;
-  return `<div class="choices">${review.choices.map(option => {
-    const correct = answered && option.id === species.id;
-    const missed = answered && option.id === review.answer?.id && !correct;
-    return `<button class="button choice${correct ? ' choice-correct' : ''}${missed ? ' choice-missed' : ''}" data-action="choose" data-id="${option.id}" ${answered ? 'disabled' : ''}>
-      <span>${escape(option.common)}</span>${correct ? `${icon('check')}<span class="sr-only"> Correct answer</span>` : missed ? `${icon('cross')}<span class="sr-only"> Your answer</span>` : ''}
-    </button>`;
-  }).join('')}</div>`;
+function quizChoicesMarkup() {
+  return `<div class="choices">${review.choices.map(option =>
+    `<button class="button choice" data-action="choose" data-id="${option.id}">${escape(option.common)}</button>`
+  ).join('')}</div>`;
 }
 
 function renderReview() {
@@ -247,11 +243,13 @@ function renderReview() {
       <span class="timer">${icon('clock')}<span id="clock">${clockText()}</span></span></div>
     <div class="card quiz-card">
       <div class="media quiz-media" data-personal="${!photo.sourceUrl}">${photoMarkup(photo, '', photo.sourceUrl ? photo.alt : 'Your tree identification photo')}<span class="cue">${escape(photo.view)}</span></div>
-      ${hasClue ? `<div class="recall-prompt"><p class="written-clue">${escape(quizCue(species))}</p></div>` : ''}
+      ${hasClue && !answered ? `<div class="recall-prompt"><p class="written-clue">${escape(quizCue(species))}</p></div>` : ''}
       <div class="quiz-body">
-        ${quizChoicesMarkup(species)}
+        ${answered ? '' : quizChoicesMarkup()}
         ${answered ? `<div class="quiz-answer" id="quiz-answer" tabindex="-1">
-          <div class="tag-row quiz-feedback"><p class="feedback">${review.answer.id === species.id ? 'Correct' : `The answer is ${escape(species.common)}.`}</p>${hasClue ? badge(species) : ''}</div>
+          <p class="section-label">${review.answer.id === species.id ? 'Correct' : `You chose ${escape(speciesById.get(review.answer.id).common)}`}</p>
+          <h2>${escape(species.common)}</h2>
+          <div class="field-cue"><p>${escape(photo.sourceUrl ? photo.alt : quizCue(species) || '')}</p>${badge(species)}</div>
           <button id="advance-review" class="button primary full" data-action="advance" ${review.saved || review.saveFailed ? '' : 'disabled'}>${advanceLabel}</button>
           <p id="review-error" class="form-message" role="alert" ${review.saveFailed ? '' : 'hidden'}>The answer could not be saved. Try again.</p>
           ${credits(photo)}
@@ -390,6 +388,11 @@ function alphabetical() {
   return [...deck].sort((a, b) => a.common.localeCompare(b.common, 'en-CA'));
 }
 
+function openObservation(view) {
+  if (view.id && !draft.photo && !draft.note && !draft.processing && !draft.saving) draft.speciesId = view.id;
+  if (!draft.gps && !draft.coords) locate();
+}
+
 function observe() {
   return `<section class="screen-heading"><h1>Add observation</h1><p>Photograph a tree to bring your own images into review.</p></section>
     <form id="observe-form" class="card form-card">
@@ -515,9 +518,16 @@ function progress(view) {
     </section>`;
 }
 
+function tourStop(species) {
+  if (!species.tour) return '';
+  return `<section class="tour-stop"><div class="tag-row"><h2>On the walk</h2>${badge(species)}</div>
+    <p>${escape(species.tour)}</p></section>`;
+}
+
 function profile(id) {
   const species = speciesById.get(id);
   const photo = speciesPhoto(species);
+  const latest = observations.find(obs => obs.speciesId === id);
   const fields = [['Look-alikes', species.lookalikes], ['Design use', species.design], ['Ecology', species.ecology]];
   return `<a class="text-link back-link" href="#progress/species">All species</a>
     <div class="screen-heading"><h1>${escape(species.common)}</h1><p class="botanical"><i>${escape(species.botanical)}</i></p>
@@ -527,6 +537,9 @@ function profile(id) {
         <article class="card profile-photo">
           <div class="media">${photoMarkup(photo, 'No photo available', photo ? `Photo of ${species.common}` : '')}</div>
           ${photo ? `<div class="photo-caption"><span>${escape(photo.view)}</span>${credits(photo)}</div>` : ''}
+          ${latest ? `<div class="field-memory"><strong>Your observation · ${escape(shortDate.format(latest.createdAt))}</strong>${latest.note ? `<p class="obs-note">${escape(latest.note)}</p>` : ''}</div>` : ''}
+          ${tourStop(species)}
+          <div class="capture-action"><a class="button secondary full" href="#observe/${species.id}">${icon('observe')} Photograph this species</a></div>
         </article>
         <section class="card padded location-card"><h2>Campus locations</h2>
           <p>${formatCount(species.locationCount)} mapped records after excluding inventory status flags. Check tree presence and access before a tour.</p>
@@ -541,7 +554,6 @@ function profile(id) {
           <p>${escape(species.controversy)}</p>${discussionPoints(species)}
           ${species.discussionRevision ? `<button class="button secondary" data-action="verify" data-id="${species.id}" data-discussion="true">${verified(species, true) ? 'Mark discussion as needs check' : 'Mark discussion as verified'}</button>` : ''}
         </section>` : ''}
-        ${species.tour ? `<section><h3>Tour talking point</h3><p>${escape(species.tour)}</p></section>` : ''}
         ${species.sources.length ? `<details class="sources"><summary>Sources to check</summary><ul>
           ${species.sources.map(source => `<li><a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(source.label)}</a></li>`).join('')}
         </ul></details>` : ''}
@@ -804,7 +816,7 @@ window.addEventListener('hashchange', async () => {
   }
   const view = route();
   lastRoute = view.page;
-  if (view.page === 'observe' && !draft.gps && !draft.coords) locate();
+  if (view.page === 'observe') openObservation(view);
   render();
   focusMain();
 });
@@ -845,7 +857,7 @@ async function load() {
     speciesById = new Map(deck.map(species => [species.id, species]));
     await refreshStorage();
     lastRoute = route().page;
-    if (lastRoute === 'observe') locate();
+    if (lastRoute === 'observe') openObservation(route());
     render();
     setInterval(reviewTick, 300);
     setInterval(() => {
